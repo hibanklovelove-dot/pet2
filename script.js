@@ -1,51 +1,64 @@
 let happiness = 80;
 let energy = 80;
 
+const cat = document.getElementById("cat");
+const message = document.getElementById("message");
+const mood = document.getElementById("mood");
+
 function updatePet() {
-  document.getElementById("happiness").textContent = happiness;
-  document.getElementById("energy").textContent = energy;
+  happiness = Math.max(0, Math.min(100, happiness));
+  energy = Math.max(0, Math.min(100, energy));
+
+  document.getElementById("happiness").textContent = happiness + "%";
+  document.getElementById("energy").textContent = energy + "%";
 
   document.getElementById("happyBar").style.width = happiness + "%";
   document.getElementById("energyBar").style.width = energy + "%";
 
-  const mood = document.getElementById("mood");
-
   if (happiness >= 70) {
-    mood.textContent = "กำลังมีความสุข ฅ^•ﻌ•^ฅ";
+    mood.textContent = "HAPPY";
   } else if (happiness >= 35) {
-    mood.textContent = "เริ่มเหงานิดหน่อย...";
+    mood.textContent = "LONELY";
   } else {
-    mood.textContent = "กำลังงอนแล้วนะ!";
+    mood.textContent = "SAD";
   }
 }
 
-function showMessage(message) {
-  document.getElementById("message").textContent = message;
+function react(text, action) {
+  message.textContent = text;
+
+  cat.classList.remove("petting", "playing", "eating");
+  void cat.offsetWidth;
+  cat.classList.add(action);
+
+  setTimeout(() => {
+    cat.classList.remove(action);
+  }, 1200);
 }
 
 function petCat() {
-  happiness = Math.min(100, happiness + 10);
-  showMessage("เมี้ยว~ ชอบให้ลูบหัวจัง ♡");
+  happiness += 10;
   updatePet();
+  react("เมี้ยว~ ชอบจังเลย ♡", "petting");
 }
 
 function playCat() {
   if (energy < 10) {
-    showMessage("ขอพักก่อนนะ... ง่วงแล้ว zZ");
+    react("ขอพักก่อนนะ ง่วงแล้ว zZ", "");
     return;
   }
 
-  happiness = Math.min(100, happiness + 15);
-  energy = Math.max(0, energy - 15);
-  showMessage("เย้! สนุกมากเลย! 🎾");
+  happiness += 15;
+  energy -= 15;
   updatePet();
+  react("เย้! สนุกที่สุดเลย!", "playing");
 }
 
 function feedCat() {
-  energy = Math.min(100, energy + 15);
-  happiness = Math.min(100, happiness + 5);
-  showMessage("ง่ำ ๆ ขอบคุณสำหรับอาหารนะ!");
+  energy += 15;
+  happiness += 5;
   updatePet();
+  react("ง่ำ ๆ อร่อยมาก ขอบคุณนะ!", "eating");
 }
 
 updatePet();
