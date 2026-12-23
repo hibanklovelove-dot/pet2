@@ -1,49 +1,108 @@
-```html
 <!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PIXEL PET</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Pet</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="game">
-    <h1>PIXEL PET</h1>
-    <p class="subtitle">Your little pixel friend</p>
 
-    <section class="room">
+<main class="app">
+
+  <header>
+    <div>
+      <span class="eyebrow">YOUR LITTLE COMPANION</span>
+      <h1>Pixel Pet <span>♡</span></h1>
+    </div>
+    <div class="level">LV. 01</div>
+  </header>
+
+  <section class="room">
+    <div class="room-info">
+      <span>MY LITTLE ROOM</span>
+      <span>☀️ 25°C</span>
+    </div>
+
+    <div class="window">
+      <div class="sun"></div>
+      <div class="cloud cloud-one"></div>
+      <div class="cloud cloud-two"></div>
+    </div>
+
+    <div class="cat-stage">
+      <div class="shadow"></div>
+
       <div id="cat" class="cat">
-        <div class="ears">
-          <span></span><span></span>
-        </div>
-        <div class="face">
-          <div class="eyes"><i></i><i></i></div>
+        <div class="tail"></div>
+        <div class="ear ear-left"></div>
+        <div class="ear ear-right"></div>
+        <div class="head">
+          <div class="eye eye-left"></div>
+          <div class="eye eye-right"></div>
+          <div class="cheek cheek-left"></div>
+          <div class="cheek cheek-right"></div>
           <div class="nose"></div>
-          <div class="mouth">ᴗ</div>
+          <div class="mouth">⌣</div>
         </div>
-        <div class="body"></div>
+        <div class="body">
+          <div class="belly"></div>
+        </div>
+        <div class="leg leg-left"></div>
+        <div class="leg leg-right"></div>
       </div>
-    </section>
+    </div>
 
-    <h2 id="mood">กำลังมีความสุข</h2>
-    <p id="message">สวัสดี! มาเล่นกันเถอะ</p>
+    <div class="floor"></div>
+    <div class="room-decoration">✿</div>
+  </section>
 
-    <div class="stats">
-      <p>ความสุข <span id="happiness">80</span>%</p>
+  <section class="pet-info">
+    <div>
+      <span class="eyebrow">YOUR PET</span>
+      <h2>มิลค์กี้ <span>✦</span></h2>
+      <p id="message">วันนี้มาเล่นด้วยกันนะ ♡</p>
+    </div>
+    <div class="mood" id="mood">HAPPY</div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-title">
+        <span>♡ ความสุข</span>
+        <span id="happiness">80%</span>
+      </div>
       <div class="bar"><div id="happyBar"></div></div>
-      <p>พลังงาน <span id="energy">80</span>%</p>
+    </div>
+
+    <div class="stat">
+      <div class="stat-title">
+        <span>⚡ พลังงาน</span>
+        <span id="energy">80%</span>
+      </div>
       <div class="bar"><div id="energyBar"></div></div>
     </div>
+  </section>
 
-    <div class="buttons">
-      <button onclick="petCat()">♡ ลูบหัว</button>
-      <button onclick="playCat()">🎾 เล่น</button>
-      <button onclick="feedCat()">🍖 ให้อาหาร</button>
-    </div>
-  </main>
+  <section class="actions">
+    <button onclick="petCat()">
+      <span>♡</span>
+      <small>ลูบหัว</small>
+    </button>
+    <button onclick="playCat()">
+      <span>✧</span>
+      <small>เล่นด้วย</small>
+    </button>
+    <button onclick="feedCat()">
+      <span>♥</span>
+      <small>ให้อาหาร</small>
+    </button>
+  </section>
 
-  <script src="script.js"></script>
+  <footer>MADE WITH LOVE · PIXEL PET</footer>
+
+</main>
+
+<script src="script.js"></script>
 </body>
 </html>
-```
