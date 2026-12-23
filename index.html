@@ -1,0 +1,49 @@
+```html
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIXEL PET</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <h1>PIXEL PET</h1>
+    <p class="subtitle">Your little pixel friend</p>
+
+    <section class="room">
+      <div id="cat" class="cat">
+        <div class="ears">
+          <span></span><span></span>
+        </div>
+        <div class="face">
+          <div class="eyes"><i></i><i></i></div>
+          <div class="nose"></div>
+          <div class="mouth">ᴗ</div>
+        </div>
+        <div class="body"></div>
+      </div>
+    </section>
+
+    <h2 id="mood">กำลังมีความสุข</h2>
+    <p id="message">สวัสดี! มาเล่นกันเถอะ</p>
+
+    <div class="stats">
+      <p>ความสุข <span id="happiness">80</span>%</p>
+      <div class="bar"><div id="happyBar"></div></div>
+      <p>พลังงาน <span id="energy">80</span>%</p>
+      <div class="bar"><div id="energyBar"></div></div>
+    </div>
+
+    <div class="buttons">
+      <button onclick="petCat()">♡ ลูบหัว</button>
+      <button onclick="playCat()">🎾 เล่น</button>
+      <button onclick="feedCat()">🍖 ให้อาหาร</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+```
