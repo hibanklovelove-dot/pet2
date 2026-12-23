@@ -5,6 +5,26 @@ const cat = document.getElementById("cat");
 const message = document.getElementById("message");
 const mood = document.getElementById("mood");
 
+function savePet() {
+  localStorage.setItem("milkyPet", JSON.stringify({
+    happiness,
+    energy,
+    lastTime: Date.now()
+  }));
+}
+
+function loadPet() {
+  const saved = localStorage.getItem("milkyPet");
+
+  if (!saved) return;
+
+  const data = JSON.parse(saved);
+  const elapsed = Math.floor((Date.now() - data.lastTime) / 60000);
+
+  happiness = Math.max(0, data.happiness - elapsed);
+  energy = Math.max(0, data.energy - Math.floor(elapsed / 2));
+}
+
 function updatePet() {
   happiness = Math.max(0, Math.min(100, happiness));
   energy = Math.max(0, Math.min(100, energy));
@@ -15,13 +35,23 @@ function updatePet() {
   document.getElementById("happyBar").style.width = happiness + "%";
   document.getElementById("energyBar").style.width = energy + "%";
 
-  if (happiness >= 70) {
-    mood.textContent = "HAPPY";
-  } else if (happiness >= 35) {
-    mood.textContent = "LONELY";
+  if (energy <= 15) {
+    mood.textContent = "SLEEPY";
+    message.textContent = "มิลค์กี้เริ่มง่วงแล้ว zZ";
+    cat.classList.add("sleeping");
   } else {
-    mood.textContent = "SAD";
+    cat.classList.remove("sleeping");
+
+    if (happiness >= 70) {
+      mood.textContent = "HAPPY";
+    } else if (happiness >= 35) {
+      mood.textContent = "LONELY";
+    } else {
+      mood.textContent = "SAD";
+    }
   }
+
+  savePet();
 }
 
 function react(text, action) {
@@ -29,10 +59,11 @@ function react(text, action) {
 
   cat.classList.remove("petting", "playing", "eating");
   void cat.offsetWidth;
-  cat.classList.add(action);
+
+  if (action) cat.classList.add(action);
 
   setTimeout(() => {
-    cat.classList.remove(action);
+    cat.classList.remove("petting", "playing", "eating");
   }, 1200);
 }
 
@@ -50,6 +81,7 @@ function playCat() {
 
   happiness += 15;
   energy -= 15;
+
   updatePet();
   react("เย้! สนุกที่สุดเลย!", "playing");
 }
@@ -57,8 +89,32 @@ function playCat() {
 function feedCat() {
   energy += 15;
   happiness += 5;
+
   updatePet();
   react("ง่ำ ๆ อร่อยมาก ขอบคุณนะ!", "eating");
 }
 
+function updateClock() {
+  const now = new Date();
+
+  const clock = document.getElementById("petClock");
+
+  if (clock) {
+    clock.textContent = now.toLocaleTimeString("th-TH", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+}
+
+loadPet();
 updatePet();
+updateClock();
+
+setInterval(updateClock, 1000);
+
+// ค่อย ๆ ลดความสุขตามเวลา
+setInterval(() => {
+  happiness -= 1;
+  updatePet();
+}, 60000);
