@@ -420,3 +420,57 @@ footer {
     transition: none !important;
   }
 }
+/* PET ANIMATIONS */
+
+.cat.petting .head {
+  animation: happyHead .35s ease-in-out 3;
+}
+
+.cat.petting::after {
+  content: "♥";
+  position: absolute;
+  top: -15px;
+  right: 5px;
+  color: #e99bb8;
+  font-size: 25px;
+  animation: heartFloat 1s ease-out forwards;
+}
+
+.cat.playing {
+  animation: happyJump .65s ease-in-out 2;
+}
+
+.cat.playing .tail {
+  animation: wag .25s infinite alternate;
+}
+
+.cat.eating .head {
+  animation: munch .2s ease-in-out 5;
+}
+
+@keyframes happyHead {
+  0%,100% { transform: rotate(0); }
+  50% { transform: rotate(-9deg) translateY(-5px); }
+}
+
+@keyframes happyJump {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-35px) rotate(5deg); }
+}
+
+@keyframes munch {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(5px) scaleY(.95); }
+}
+
+@keyframes heartFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(.5);
+  }
+  40% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translateY(-35px) scale(1.3);
+  }
+}
